@@ -1,0 +1,36 @@
+name: OCSO Zone Alert
+
+on:
+  schedule:
+    - cron: "*/3 * * * *"
+  workflow_dispatch:
+  
+permissions:
+  contents: write
+  
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run alert script
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          RECIPIENTS: ${{ secrets.RECIPIENTS }}
+        run: python3 ocso_zone_alert.py
+
+      - name: Save memory files back to repo
+        run: |
+          git config user.name "ocso-alert-bot"
+          git config user.email "actions@github.com"
+          git add seen_calls.json feed_status.json || true
+          git diff --quiet --cached || git commit -m "Update seen calls / feed status"
+          git push || true
