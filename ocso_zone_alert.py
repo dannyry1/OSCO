@@ -33,9 +33,9 @@ TARGET_ZONES = {"209", "210"}  # zones you care about
 
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 465
-SMTP_USER = os.environ.get("SMTP_USER", "dannyry@gmail.com")
+SMTP_USER = os.environ["SMTP_USER"]
 SMTP_PASSWORD = os.environ["SMTP_PASSWORD"]
-RECIPIENTS = [r.strip() for r in os.environ.get("RECIPIENTS", SMTP_USER).split(",")]
+RECIPIENTS = [r.strip() for r in os.environ["RECIPIENTS"].split(",")]
 
 # Where to send alerts. Using a plain email address here (instead of a
 # carrier email-to-SMS gateway like @vtext.com) is more reliable -- carrier
